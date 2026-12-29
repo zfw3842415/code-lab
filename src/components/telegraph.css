@@ -1,0 +1,25 @@
+.telegraph{width:100%;position:relative;isolation:isolate;align-self:center;margin:-6px 0 0;padding-bottom:33px;container-type:inline-size;user-select:none}
+.device{width:100%;overflow:visible;display:block}
+.key-hit{position:absolute;top:30%;left:36%;width:20%;height:27%;border-radius:46%;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:none}
+.key-hit:focus-visible{outline-offset:1px}
+.key-arm{transform-origin:158px 145px;transition:transform .21s cubic-bezier(.2,1.65,.45,1);transform:rotate(-3deg)}
+.key-arm.down{transform:rotate(6deg);transition:transform .07s ease-out}
+.glass-light .bulb{stroke:#7f9c91;fill:url(#glass);stroke-width:1.5}
+.glass-light.on .bulb{stroke:#dc8519;fill:url(#gold-glass)}
+.glass-light .rays,.glass-light .filament{opacity:0;transition:opacity .12s,scale .2s;transform-origin:0 -117px;scale:.91}
+.glass-light.on .rays,.glass-light.on .filament{opacity:1;scale:1}
+.tape{position:absolute;bottom:4px;left:65%;translate:-50%;display:flex;align-items:center;justify-content:center;gap:14px;padding:6px 16px 6px 7px;border-radius:15px;color:var(--ink);background:var(--paper);box-shadow:0 2px 3px #143c3414,0 8px 22px #0a37250b}
+.tape button{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:var(--tone);color:var(--accent);transition:scale .2s}
+.tape button:hover{scale:1.08}
+.tape button svg{width:16px}.tape button:first-child svg{fill:currentColor}
+.tape-groups{display:flex;gap:14px;align-items:center}
+.tape-groups div{display:grid;justify-items:center;gap:5px}
+.tape-groups b{font:630 13px/1 var(--mono)}
+.tape-groups span{display:flex;gap:3px}
+.tape-groups i{display:block;width:5px;height:5px;border-radius:4px;background:var(--accent)}
+.tape-groups .dash{width:13px}
+.tape-groups .is-sending{color:var(--warm)}
+.tape-groups .is-sending i{background:currentColor;scale:1 1.6}
+.manual{font:640 18px var(--mono);min-width:118px;letter-spacing:1px;text-align:center}
+@media(max-width:1030px){.tape{left:59%;gap:10px}.tape-groups{gap:10px}.telegraph{padding-bottom:43px}}
+@media(max-width:760px){.telegraph{max-width:455px;justify-self:center;width:100%;margin:0;padding-bottom:49px}.tape{left:50%;bottom:0}.key-hit{top:30%}}
