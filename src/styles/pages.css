@@ -142,12 +142,14 @@ progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress
 .lab-after{max-width:824px;margin:42px auto}
 .reader{max-width:910px;padding-top:20px}
 .book-options{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;margin-block:24px 12px}
+.book-zoom{display:flex;gap:inherit;margin-inline-start:auto}
 .book-options input{border:1px solid var(--outline);border-radius:9px;width:74px;padding:6px 8px;text-align:center}.book-options form{font-size:14px}
 .book-empty,.paper-view{border-radius:18px;margin-top:20px;background:var(--panel);text-align:center}
 .book-empty{padding:48px 24px}.book-empty>svg{color:var(--accent);margin:0 auto 20px}
 .book-empty p{margin:12px 0 24px;line-height:1.8}.book-empty small{display:block;margin-top:18px}
 .paper-view{overflow:auto;padding:12px}
-.paper-view canvas{display:block;max-width:none;height:auto;background:white}
+.paper-view canvas{max-width:none;height:auto;background:white}
+.paper-retry{display:grid;justify-items:center;gap:16px;padding:24px 12px;line-height:1.7}
 .error{color:var(--red)}
 
 @media(max-width:1050px){
@@ -176,8 +178,10 @@ progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress
  .unit-intro{margin-bottom:18px}.unit-intro h1{font-size:26px}.unit-intro p{font-size:15px}
  .unit-intro h1 span{font-size:20px;margin-right:10px}
  .reader .picker[data-slot]{width:100%;max-width:100%}
- .book-options .tools{flex:0 1 auto;gap:1px;flex-wrap:wrap}
- .book-options input{width:59px}.reader .icon{min-width:34px;width:36px}
+ .book-options .tools{width:100%;gap:0;flex-wrap:wrap}
+ .book-options input{width:57px;min-height:44px;font-size:16px}
+ .book-options form{white-space:nowrap}
+ .reader .icon{min-width:44px;width:clamp(44px,12.5vw,48px);height:48px}
  .book-empty{padding:30px 17px}.book-empty p{font-size:15px}
 }
 @media(max-width:599px){

@@ -1,27 +1,7 @@
 import { getDocument, PDFWorker, type PDFDocumentProxy } from 'pdfjs-dist/legacy/build/pdf.mjs'
 import workerText from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?raw'
-import jpeg from 'pdfjs-dist/wasm/openjpeg.wasm?url&inline'
-import gb from 'pdfjs-dist/cmaps/UniGB-UCS2-H.bcmap?url&inline'
-import gbk from 'pdfjs-dist/cmaps/GBK-EUC-H.bcmap?url&inline'
-import gbUnicode from 'pdfjs-dist/cmaps/Adobe-GB1-UCS2.bcmap?url&inline'
-import { decodePayload, type Job } from './volume'
-
-// Use the same decoder under HTTPS and file://. No document URL, CDN worker,
-// external CMaps, scripting layer, or interactive annotations are needed.
-const assets = new Map([
-  ['wasmUrl/openjpeg.wasm', jpeg],
-  ['cMapUrl/UniGB-UCS2-H.bcmap', gb],
-  ['cMapUrl/GBK-EUC-H.bcmap', gbk],
-  ['cMapUrl/Adobe-GB1-UCS2.bcmap', gbUnicode],
-])
-
-class InlineAssets {
-  async fetch({ kind, filename }: { kind: string; filename: string }) {
-    const url = assets.get(kind + '/' + filename)
-    if (!url?.startsWith('data:')) throw new Error('此版本的 PDF 需要额外的解码资源。')
-    return decodePayload(url.slice(url.indexOf(',') + 1))
-  }
-}
+import { InlineAssets } from './assets'
+import type { Job } from './volume'
 
 export function open(bytes: Uint8Array, crash: () => void): Job<PDFDocumentProxy> {
   const url = URL.createObjectURL(new Blob([workerText], { type: 'text/javascript' }))

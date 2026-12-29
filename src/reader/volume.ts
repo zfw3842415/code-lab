@@ -152,6 +152,10 @@ export class Volume<T extends { numPages: number }> {
 
   clearError = () => { if (this.state.error) this.publish({ error: '' }) }
 
+  // A failed decoder can stay cached in the worker for the life of a document.
+  // Reopen the selected source with a fresh worker and preserve the page URL.
+  reopen = () => this.attach(this.source)
+
   cancel = () => {
     if (!this.state.opening) return
     this.generation++

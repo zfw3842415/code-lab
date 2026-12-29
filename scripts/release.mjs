@@ -35,6 +35,15 @@ for(const [,f] of html.matchAll(/(?:src|href)="\.\/([^"]+)"/g)){
 }
 assert(bytes>1000&&bytes<330000,'Startup transfer '+bytes)
 const offline=readFileSync(resolve(dist,'offline.html'),'utf8')
+const readerFile=files.find(f=>/^assets\/decoder-[\w-]+\.js$/.test(f))
+assert(readerFile,'Missing on-demand PDF decoder')
+const reader=readFileSync(resolve(dist,readerFile),'utf8')
+for(const name of ['jbig2.wasm','openjpeg.wasm']){
+ const wasm=readFileSync(resolve(root,'node_modules/pdfjs-dist/wasm',name)).toString('base64')
+ for(const [edition,content] of [['online',reader],['offline',offline]]){
+  assert(content.includes('wasmUrl/'+name)&&content.includes(wasm),'Missing '+name+' in '+edition+' reader')
+ }
+}
 assert(offline.includes('name="course-edition" content="offline"'))
 assert(!/<script\s+[^>]*\bsrc=|<link\s+[^>]*(?:stylesheet|modulepreload)/i.test(offline.slice(0,offline.indexOf('<script type="module">'))))
 for(const slug of ['cs-labs','kernel-lab','csapp-lab','dragon-book-lab','container-lab','code-lab'])assert(offline.includes(slug),slug)
