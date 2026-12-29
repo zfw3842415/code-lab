@@ -9,7 +9,7 @@
 .hero p{max-width:25em;font-size:16px;color:var(--muted);line-height:1.8;margin:16px 10px 26px 0;text-wrap:pretty}
 .hero .outline-btn{border-color:color-mix(in srgb,var(--accent) 43%,transparent);background:transparent}
 .hero .outline-btn:hover{background:var(--paper)}
-.last{display:block;margin-top:16px;font-size:14px;color:var(--accent);text-wrap:pretty}
+.last{display:block;text-wrap:balance;margin-top:16px;font-size:14px;color:var(--accent)}
 .home-content{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);gap:clamp(40px,5vw,80px);margin-top:40px}
 .home-content>section{min-width:0}
 .path-list>a{display:flex;align-items:center;gap:20px;padding:16px 4px;border-top:1px solid var(--line)}
@@ -109,7 +109,18 @@ progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress
 .desk{padding-top:16px;max-width:1152px}.local-nav{display:flex;gap:8px;align-items:center;min-height:48px;margin-bottom:20px}
 .local-nav>.icon{margin-left:-9px}.local-nav>.tools{margin-left:auto}
 .chapter-select{font-size:15px;min-width:0;min-height:42px;padding:7px 10px;color:var(--muted)}
-.chapter-select span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chapter-select span{display:flex;align-items:center;gap:12px;text-align:left}
+.chapter-select b{font-weight:540;white-space:nowrap}
+.chapter-select em{font-style:normal;text-wrap:balance;line-height:1.38}
+.chapter-select>svg{flex:none}
+@media(max-width:480px){
+ .lesson .chapter-select span{display:block;line-height:1.48;font-size:13px;text-wrap:balance}
+ .lesson .chapter-select b{margin-right:4px}
+ .unit-intro h1{text-wrap:balance}
+ .unit-intro>p{text-wrap:pretty}
+ .hero p{text-wrap:balance}
+}
+@media(max-width:354px){.lesson .chapter-select em{display:none}.lesson .chapter-select b{margin-right:0}}
 .fly.chapters-popup{width:min(329px,100vw - 26px)}
 .chapters-popup [role=menuitem] small{font-family:var(--mono);font-size:13px}.chapters-popup [role=menuitem]{padding-inline:19px}
 .unit-intro{margin-bottom:24px}.unit-intro h1{font-size:clamp(28px,3vw,40px)}

@@ -26,7 +26,7 @@ const parity:SceneFn=(s,f,set)=>{
  const right=s.a^s.b,p=count(s.a)%2,ok=(count(right)+p)%2===0
  return {steps:3,title:['发送字节和校验位','传输中翻转指定位置','检查接收端的奇偶性'][f],description:['原数据有 '+count(s.a)+' 个 1，补上 '+p+' 后为偶数。','掩码中的 1 共 '+count(s.b)+' 个，这些位置的状态会翻转。',ok?(s.b?'虽然通过了偶校验，接收值却已改变。':'字节与发送值一致，偶校验通过。'):'数据和校验位中的 1 总数为奇数，发现错误。'][f],
  stats:[['原始值',s.a],['接收值',right],['校验',ok?'通过':'异常']],
- art:<>{label(21,20,'发送端 · 校验位 '+p,'soft',15,'start')}{label(35,59,'原','soft')}{bitsRow(s.a,41,undefined,v=>set({a:v}))}
+ art:<><rect className="glide" style={{transform:'translateY('+(f*52)+'px)'}} x={12} y={37} width={455} height={44} fill="var(--tone)" rx={10}/>{label(21,20,'发送端 · 校验位 '+p,'soft',15,'start')}{label(35,59,'原','soft')}{bitsRow(s.a,41,undefined,v=>set({a:v}))}
  {label(35,111,'翻','soft')}{bitsRow(s.b,93,undefined,v=>set({b:v}))}
  {label(35,163,'收','soft')}{bitsRow(right,145,f<2?8:0)}
  {label(239,203,f<2?'点按掩码改变出错的位置':(count(right)+p)+' 个 1  ·  '+(ok?'偶数':'奇数'),ok?'active':'warm',16)}</>}
@@ -110,8 +110,8 @@ const ram:SceneFn=(s,f,set)=>{
  art:<>{label(64,38,'地址','soft')}{panel(12,54,105,48,bin(s.a,3),!f,22)}{label(64,136,'待写入','soft')}{panel(12,150,105,43,'0x'+hex(s.b),false,20)}
  {wire('M117 78H131V'+(20+s.a*26)+'H169',true)}
  {wire('M306 '+(20+s.a*26)+'H338V108H368',f>0)}
- {s.data.map((v,i)=><g key={i}>{label(150,20+i*26,i,s.a===i?'warm':'soft',15)}
- {panel(169,8+i*26,137,24,bin(v),s.a===i,16,5)}</g>)}
+ {s.data.map((v,i)=><g key={i}>{s.a===i&&<circle cx={150} cy={20+i*26} r={10.5} stroke={gold} fill="var(--paper)" strokeWidth={1.5}/>}{label(150,20+i*26,i,s.a===i?'warm':'soft',15)}
+ {tap('选择地址 '+i,()=>set({a:i}),panel(169,8+i*26,137,24,bin(v),s.a===i,16,5),s.a===i)}</g>)}
  {label(407,65,'读回','soft')}{tap('选择下一行',()=>set({a:(s.a+1)%8}),panel(358,82,103,51,'0x'+hex(s.data[s.a]),f===2,21))}
  {label(407,159,'地址 '+s.a,'soft',15)}</>}
 }

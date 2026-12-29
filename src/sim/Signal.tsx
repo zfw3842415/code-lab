@@ -40,7 +40,7 @@ const touch:SceneFn=(s,f,set)=>{
  return <g key={i}>{active?tap('点 '+(i+1),()=>set({a:s.a^(1<<i)}),body,val):body}</g>
  })
  return {steps:3,title:['确认前缀','读取六个位置','按状态查表'][f],description:['先检查左边一格。没有前缀时按基础小写字母解释。','点按中间的圆点，比较左列与右列。每个凸点对应一位 1。','同样的图样在不同环境中可能读成不同字符。这里只收录基础英文字母和十个数字。'][f],stats:[['六位串',bin(s.a,6)],['图样编号',s.a],['读作',letter(s.a,s.mode)]],
- art:<>{label(89,15,'前缀',!f?'active':'soft',14)}{label(252,15,'点按切换','active',14)}{label(405,15,'读作','soft',14)}
+ art:<><rect className="glide" style={{transform:'translateX('+[17,180,334][f]+'px)'}} width="143" y="26" height="168" rx="16" fill="var(--tone)"/>{label(89,15,'前缀',!f?'active':'soft',14)}{label(252,15,'点按切换','active',14)}{label(405,15,'读作','soft',14)}
  {prefix?shape(60,prefix,false):panel(38,36,103,152,'无',f===0)}
  {shape(223,s.a,true)}{wire('M317 111H351',f===2)}
  {panel(354,64,101,95,letter(s.a,s.mode),f===2,letter(s.a,s.mode).length===1?40:22,16)}
@@ -50,7 +50,7 @@ const battery:SceneFn=(s,f,set)=>{
  const on=!!s.c,i=on?s.a/s.b:0
  return {steps:4,title:['读取电源','判断通路','经过负载','回到电源'][f],description:['两条长短不同的线标记电池。电压为 '+s.a+' V。',on?'开关闭合，电流有完整返回路径。':'触点间有间隙。点按开关，比较电流是否恢复。',on?'电流 = '+s.a+' ÷ '+s.b+' ≈ '+format(i)+' A，负载功率约 '+format(i*s.a)+' W。':'开路时灯丝里没有持续电流。','逐步查看的是回路各部分。此处只算稳态，灯丝采用恒定电阻模型。'][f],
  stats:[['电源',s.a+' V'],['电流',format(i)+' A'],['功率',format(i*s.a)+' W']],
- art:<>{wire('M76 98V60H204',on)}{wire('M256 60H390V109',on)}{wire('M390 109V177H76V125',on)}
+ art:<><rect className="glide" x={[40,188,310,116][f]} y={[78,22,54,159][f]} width={[76,86,131,233][f]} height={[66,77,108,34][f]} rx={13} fill="var(--tone)"/>{wire('M76 98V60H204',on)}{wire('M256 60H390V109',on)}{wire('M390 109V177H76V125',on)}
  <path d="M47 99H105M60 122H92" stroke={ink} strokeWidth="5" strokeLinecap="round"/>
  {label(31,98,'+','active')}{label(31,122,'−','soft')}
  {label(125,110,s.a+' V',f===0?'warm':'plain',18,'start')}
@@ -61,14 +61,14 @@ const battery:SceneFn=(s,f,set)=>{
 }
 const house:SceneFn=(s,f,set)=>{
  const v=s.mode===2?0:18/(6+s.c),a=!!(s.a&&v),b=!!(s.b&&v)
- return {steps:3,title:['沿甲的线路到乙','沿乙的线路到甲','检查返回路径'][f],description:[a?'甲按下开关，乙的灯亮。':'甲到乙这一路没有持续电流。',b?'乙按下开关，甲的灯亮。':'乙到甲这一路没有持续电流。',['两条支路各有自己的回线。','两条支路共用理想回线，去程分别计入所设线阻。','回线断开，即使信号开关闭合，灯也没有电流。'][s.mode]][f],
+ return {steps:3,title:['沿甲的线路到乙','沿乙的线路到甲','检查返回路径'][f],description:[a?'甲按下开关，乙的灯亮。':'甲到乙这一路没有持续电流。',b?'乙按下开关，甲的灯亮。':'乙到甲这一路没有持续电流。',['两条支路各有自己的回线。',a&&b?'两路的电流大小相同、方向相反，理想公共回线中的净电流为零。':'两条支路共用理想回线，去程分别计入所设线阻。','回线断开，即使信号开关闭合，灯也没有电流。'][s.mode]][f],
  stats:[['甲灯',format(b?v:0)+' V'],['乙灯',format(a?v:0)+' V'],['每路电源','3 V']],
  art:<>{label(56,21,'甲端','strong')}{label(424,21,'乙端','strong')}
  {wire('M55 109V72H112',a)}{wire('M164 72H425V111',a,!f)}
  {wire('M425 111V151H363',b)}{wire('M311 151H55V109',b,f===1)}
  {lever(138,72,!!s.a,()=>set({a:1-s.a}),'甲端开关')}{lever(337,151,!!s.b,()=>set({b:1-s.b}),'乙端开关')}
  {lamp(381,72,a,20)}{lamp(97,151,b,20)}
- {s.mode===0?<>{wire('M55 102H425',a,f===2)}{wire('M55 118H425',b,f===2)}</>:wire(s.mode===2?'M55 110H212M268 110H425':'M55 110H425',a||b,f===2)}
+ {s.mode===0?<>{wire('M425 102H55',a,f===2)}{wire('M55 118H425',b,f===2)}</>:wire(s.mode===2?'M55 110H212M268 110H425':a&&!b?'M425 110H55':'M55 110H425',a||b,f===2&&a!==b)}
  {label(236,49,'甲 → 乙',!f?'active':'soft')}{label(236,175,'甲 ← 乙',f===1?'active':'soft')}{label(240,203,['两条独立回线','共用理想回线','回线已断开'][s.mode],f===2?'warm':'soft',14)}
  {panel(30,91,51,39,'甲',b)}{panel(399,91,51,39,'乙',a)}</>}
 }

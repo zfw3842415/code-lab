@@ -65,8 +65,8 @@ const bus:SceneFn=(s,f)=>{
  {panel(357,y-22,111,44,names[i],s.a===i&&f>=1&&f!==3,17)}</g>})}
  {wire('M117 77H270V107H308',f===0||f===1)}{wire('M117 109H308',f===1||f===2)}
  {wire(write?'M117 143H287V111H308':'M308 111H287V143H117',f===2)}
- {label(196,55,'地址 '+addr,'soft',15)}{label(190,94,write?'写 →':'读 →','soft',14)}
- {label(195,164,(write?'→ ':'← ')+(f===2?hex(val):'Z'),f===2?'active':'soft',18)}
+ {label(196,55,'地址 '+addr,'soft',15)}{label(190,94,write?'写信号':'读信号','soft',14)}
+ {label(195,164,f===2?(write?'→ ':'← ')+hex(val):'Z',f===2?'active':'soft',18)}
  {label(239,202,'Z 表示高阻态','soft',14)}</>}
 }
 const file:SceneFn=(s,f,set)=>{
@@ -100,14 +100,16 @@ const float:SceneFn=(s,f)=>{
 const code:SceneFn=(s,f)=>{
  const r=compile(s.text),v=r.rows[f]
  const start=Math.max(0,Math.min(f-2,r.rows.length-5)),stack=v?.stack??[]
+ const top=188-34*(Math.min(5,stack.length)-1)
  return {steps:Math.max(1,r.rows.length),error:r.error,title:v?.op??'等待输入',description:v?.note??r.error,
  stats:[['指令数',r.rows.length],['栈深',stack.length],['结果',r.result??'—']],
  art:<>{label(105,18,'指令流','soft',15)}{label(372,18,'操作数栈','soft',15)}
  {r.rows.slice(start,start+5).map((row,i)=><g key={i}>{label(25,53+35*i,start+i,'soft',14)}{panel(44,37+i*35,156,31,row.op,f===i+start,16,6)}</g>)}
- {wire('M200 '+(53+(f-start)*35)+'H232V109H277',true)}
+ {wire('M200 '+(53+(f-start)*35)+'H238V'+top+'H287',true)}
+ <g className="glide" style={{transform:'translateY('+top+'px)'}}><path d="M280 -6L288 0L280 6" stroke={accent} fill="none" strokeWidth="2.5" strokeLinecap="round"/></g>
  <path d="M298 36V207H452V36" fill="none" stroke={muted} strokeWidth="2"/>
- {stack.slice(-5).reverse().map((n,i,ls)=><g key={i}>{panel(304,37+34*(ls.length-i-1),142,31,n,!i,18,7)}</g>)}
- {stack.length>5&&label(261,190,'+'+(stack.length-5),'soft',15)}</>}
+ {stack.slice(-5).reverse().map((n,i,ls)=><g key={ls.length-i} className="roll">{panel(304,172-34*(ls.length-i-1),142,31,n,!i,18,7)}</g>)}
+ {stack.length>5&&label(264,204,'+'+(stack.length-5),'soft',15)}</>}
 }
 const paint:SceneFn=(s,f,set)=>{
  const row=s.data[f],runs=bin(row).match(/0+|1+/g)??[]

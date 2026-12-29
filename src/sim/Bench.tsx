@@ -8,6 +8,7 @@ import {defs} from './config'
 import {scenes} from './scenes'
 import {bin,make,type Change,type Control,type State} from './model'
 import {toast} from 'sonner'
+import {Examples,PixelRow} from './Examples'
 import './bench.css'
 
 function Input({c,s,change}:{c:Control;s:State;change:Change}){
@@ -38,7 +39,8 @@ export function Bench({n,part=0,standalone=false}:{n:number;part?:number;standal
   if(n===2)newState.a&=(1<<newState.b)-1
   if(n===10&&newState.mode!==2)newState.c=0
   if(n===22&&patch.b!=null){const v=s.data[patch.b];newState.c=v===-1?0:v===-2?7:v-1}
-  remember(list=>[...list.slice(-19),s]);write(newState);mark('');play(false);seek(0)
+  remember(list=>[...list.slice(-19),s]);write(newState);mark('');play(false)
+  if(n===25&&patch.data){const row=patch.data.findIndex((v,i)=>v!==s.data[i]); if(row>=0&&patch.data.filter((v,i)=>v!==s.data[i]).length===1)seek(row)}else seek(0)
  }
  function reset(i:number){play(false);write(make(def,i));seek(0);select(i);mark('');hints(false);remember([])}
  const sc=scene(s,f,change),last=sc.steps-1,end=f>=last,err=!!sc.error
@@ -95,8 +97,12 @@ export function Bench({n,part=0,standalone=false}:{n:number;part?:number;standal
     <div className="guide" aria-live={auto?'off':'polite'}><strong>{err?'等待有效输入':sc.title}</strong><p>{err?sc.error:sc.description}</p></div>
    </div>
    <aside className="parameters" aria-label="调节实验">
-    <h4><SlidersHorizontal size={17}/>实验参数<button disabled={!history.length} onClick={()=>{go(0);write(history.at(-1)!);remember(history.slice(0,-1));mark('')}} aria-label="撤销上次调整" title="撤销上次调整"><Undo2 size={17}/></button></h4>
-    <div className="controls">{def.controls(s).filter(c=>n!==10||c.type!=='choose'||c.key!=='c'||s.mode===2).map((c,i)=><Input key={i+c.name} c={c} s={s} change={change}/>)}</div>
+    <h4><SlidersHorizontal size={17}/>实验参数<button disabled={!history.length} onClick={()=>{go(n===25?f:0);write(history.at(-1)!);remember(history.slice(0,-1));mark('')}} aria-label="撤销上次调整" title="撤销上次调整"><Undo2 size={17}/></button></h4>
+    <div className="controls">
+     {n===25&&<PixelRow s={s} f={f} seek={go} change={change}/>}
+     {def.controls(s).filter(c=>n!==10||c.type!=='choose'||c.key!=='c'||s.mode===2).map((c,i)=><Input key={i+c.name} c={c} s={s} change={change}/>)}
+     <Examples n={n} s={s} change={change}/>
+    </div>
     <div className="task"><b>{p.labs.includes(n)?<><CheckCircle2 size={17}/>已通过挑战</>:'动手挑战'}</b><p>{def.task}</p>
      <div><button className="sub-button" onClick={check}>检查结果</button><button className="text-btn" onClick={()=>hints(!hint)} aria-expanded={hint}><Lightbulb size={16}/>{hint?'收起':'提示'}</button></div>
      {hint&&<p className="tip">{def.hint}</p>}<span role="status">{feedback}</span>

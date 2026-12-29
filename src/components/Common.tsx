@@ -16,10 +16,25 @@ export function Modal({title,close,children,info='',cls=''}:{title:string;close:
  return <Dialog open onOpenChange={b=>{if(!b)close()}}><DialogContent className={'dialog-frame '+cls}>
  <DialogTitle>{title}</DialogTitle><DialogDescription className={info?'modal-hint':'sr-only'}>{info||title}</DialogDescription>{children}</DialogContent></Dialog>
 }
+// Keep the active chapter in view even when the list is taller than the screen.
+function revealChapter(link:HTMLAnchorElement|null){
+ if(!link)return
+ const ticket=requestAnimationFrame(()=>{
+  const menu=link.closest<HTMLElement>('[role="menu"]')
+  if(!menu||!link.isConnected)return
+  const active=document.activeElement
+  if(active===menu.querySelector('[role="menuitem"]')&&active?.matches(':focus-visible'))link.focus({preventScroll:true})
+  const row=link.getBoundingClientRect(),bounds=menu.getBoundingClientRect()
+  if(row.bottom>bounds.bottom-12||row.top<bounds.top+12){
+   menu.scrollTop+=row.top-bounds.top-(bounds.height-row.height)/2
+  }
+ })
+ return ()=>cancelAnimationFrame(ticket)
+}
 export function ChapterMenu({n,lab=false}:{n:number;lab?:boolean}){
- return <Root modal={false}><Trigger className="chapter-select" aria-label="切换章节"><span>第 {n} 章　{chapters[n-1].title}</span><ChevronDown size={17}/></Trigger>
+ return <Root modal={false}><Trigger className="chapter-select" aria-label="切换章节" title={chapters[n-1].title}><span><b>第 {n} 章</b> <em>{chapters[n-1].title}</em></span><ChevronDown size={17}/></Trigger>
  <Menu className="fly chapters-popup" align="start" sideOffset={7} collisionPadding={12} aria-label="选择章节">
- {tracks.map((t,i)=><div key={t.title}><Label>{t.title}</Label>{chapters.filter(c=>c.track===i).map(c=><Item key={c.id} asChild><a href={lab?'#/lab/'+c.id:'#/lesson/'+c.id+'.1'} aria-current={c.id===n?'true':undefined}>
+ {tracks.map((t,i)=><div key={t.title}><Label>{t.title}</Label>{chapters.filter(c=>c.track===i).map(c=><Item key={c.id} asChild><a ref={c.id===n?revealChapter:undefined} href={lab?'#/lab/'+c.id:'#/lesson/'+c.id+'.1'} aria-current={c.id===n?'true':undefined}>
  <small>{pad(c.id)}</small>{c.title}{n===c.id&&<Check/>}</a></Item>)}</div>)}</Menu></Root>
 }
 export function LessonList({list,close,quiz=false}:{list:Unit[];close?:()=>void;quiz?:boolean}){

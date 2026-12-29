@@ -17,6 +17,7 @@
 .scheme .svg-tap{touch-action:manipulation;cursor:pointer;outline-color:var(--accent)}
 .svg-tap:hover rect,.svg-tap:focus-visible rect{stroke:var(--accent)}
 .scheme .glide,.scheme .sim-node rect,.scheme path,.scheme circle{transition:transform .34s var(--out),fill .2s,stroke .2s}
+.scheme rect.glide{transition:transform .34s var(--out),x .35s var(--out),y .35s var(--out),width .35s var(--out),height .35s var(--out)}
 .scheme .current{animation:signal-run 1.6s linear infinite}
 @keyframes signal-run{to{stroke-dashoffset:-34}}
 .scheme .roll{animation:slide-number .34s var(--out)}
@@ -49,7 +50,15 @@
 .binary button{flex:1;min-width:0;text-align:center;font:570 16px var(--mono);border:1px solid var(--outline);min-height:42px;border-radius:7px;transition:transform .15s,background .18s}
 .binary button[aria-pressed=true]{color:var(--on);background:var(--accent);border-color:var(--accent)}
 .binary button:hover{box-shadow:0 0 0 1px var(--accent)}
-.task{border-top:1px solid var(--line);padding-top:16px;margin-top:auto}
+
+.samples>div,.pixel-row>div:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.samples button{min-width:42px;min-height:42px;padding:6px 10px;font:520 14px/1.4 var(--mono);border-radius:9px;background:var(--panel);color:var(--accent)}
+.samples button:hover{background:var(--tone)}
+.samples button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent);font-weight:680;background:var(--tone)}
+.samples p{font-size:14px;line-height:1.68;color:var(--muted);margin:12px 0 0}
+.pixel-row>div:first-child{justify-content:space-between;margin-bottom:10px}
+.pixel-row output{font:560 15px var(--mono);color:var(--accent)}
+.task{border-top:1px solid var(--line);padding-top:20px;margin-top:12px}
 .task p{font-size:14px;line-height:1.67;margin:8px 0 12px}
 .task>div{display:flex;gap:18px;flex-wrap:wrap}
 .task .tip,.task [role=status]:not(:empty){display:block;margin:12px 0 0;color:var(--accent);font-size:14px}
