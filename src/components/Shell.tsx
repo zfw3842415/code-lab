@@ -1,3 +1,4 @@
+import {ReadingMusic} from './ReadingMusic'
 import {useEffect,useState} from 'react'
 import {Menu as Hamburger,Search,BookOpen,Home,FlaskConical,Bookmark,PenLine,Monitor,Sun,Moon,SlidersHorizontal,Check,Download,BookText, Github,ArrowUpRight,Settings2} from 'lucide-react'
 import {Toaster} from 'sonner'
@@ -54,6 +55,7 @@ export function Header({page}:{page:string}){
   <Logo/>
   <nav aria-label="主导航">{nav.map(([name,key])=><a key={key} href={'#/'+key} aria-current={here===key?'page':undefined}>{name}</a>)}</nav>
   <div className="tools">
+   <ReadingMusic/>
    <CourseSwitcher current="code-lab"/>
    <button className="icon" title="搜索课程  /" aria-label="搜索课程" onClick={()=>display('search')}><Search/></button>
    <Root modal={false}>

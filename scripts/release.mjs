@@ -1,3 +1,4 @@
+import {checkMusic,musicFiles} from './music.mjs'
 import {execFileSync} from 'node:child_process'
 import assert from 'node:assert/strict'
 import {readFileSync,readdirSync,lstatSync} from 'node:fs'
@@ -5,10 +6,11 @@ import {resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {gzipSync} from 'node:zlib'
 
+const audioBytes=checkMusic()
 const root=fileURLToPath(new URL('../',import.meta.url))
 const dist=resolve(root,'dist')
 const files=readdirSync(dist,{recursive:true}).map(p=>p.replaceAll('\\','/')).filter(f=>!lstatSync(resolve(dist,f)).isDirectory())
-const required=['index.html','.nojekyll','offline.html','THIRD_PARTY_NOTICES.txt']
+const required=[...musicFiles,'index.html','.nojekyll','offline.html','THIRD_PARTY_NOTICES.txt']
 const checked=(path,limit)=>{
  assert.ok(!lstatSync(path).isSymbolicLink(),path)
  const bytes=readFileSync(path)
@@ -22,7 +24,7 @@ const checked=(path,limit)=>{
 for(const file of required)assert(files.includes(file),file)
 for(const f of files){
  assert(required.includes(f)||/^assets\/[\w.-]+\.(js|css|woff2)$/.test(f),f)
- checked(resolve(dist,f),4200000)
+ checked(resolve(dist,f),4200000+(f==='offline.html'?audioBytes:0))
 }
 const html=readFileSync(resolve(dist,'index.html'),'utf8')
 let bytes=0
