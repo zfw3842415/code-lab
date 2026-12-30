@@ -5,9 +5,9 @@ import {Toaster} from 'sonner'
 import {DropdownMenu as Root,DropdownMenuTrigger as Trigger,DropdownMenuContent as Menu,DropdownMenuItem as Item,DropdownMenuLabel as Label,DropdownMenuSeparator as Divider,DropdownMenuRadioItem as Radio,DropdownMenuRadioGroup as Group} from './ui/dropdown-menu'
 import {Slider} from './ui/slider'
 import {Switch} from './ui/switch'
-import {CourseSwitcher} from './CourseSwitcher'
+import {CourseSwitcher, ShelfLink, shelfUrl} from './CourseSwitcher'
 import {get,put} from '../store'
-import {author,project,home} from '../site'
+import {author,project} from '../site'
 import {Modal,SearchDialog} from './Common'
 
 const nav=[['首页','home',Home],['课程目录','course',BookOpen],['实验室','labs',FlaskConical],['练习','practice',PenLine],['我的学习','me',Bookmark]] as const
@@ -52,7 +52,7 @@ export function Header({page}:{page:string}){
  function switchTheme(t:string){choose(t);put(themeKey,t)}
  return <><a className="skip" href="#main" onClick={e=>{e.preventDefault();document.getElementById('main')?.focus()}}>跳到正文</a>
  <header className="top"><div className="top-in">
-  <Logo/>
+  <div className="cs-trail"><ShelfLink/><Logo/></div>
   <nav aria-label="主导航">{nav.map(([name,key])=><a key={key} href={'#/'+key} aria-current={here===key?'page':undefined}>{name}</a>)}</nav>
   <div className="tools">
    <ReadingMusic/>
@@ -86,5 +86,5 @@ export function Header({page}:{page:string}){
 }
 export function Footer(){
  return <footer className="wrap"><div><a href={author} target="_blank" rel="noreferrer">课程制作　George · @zfw3842415</a><small>原著 Charles Petzold　《编码》中文第 1 版</small></div>
- <nav><a href={home}>CS Labs</a><a href="#/read/12">原书对读</a>{!isOffline()&&<a href="./offline.html" download="编码-交互课程.html">离线版</a>}<a href={project} target="_blank" rel="noreferrer"><Github size={16}/>项目源码</a></nav></footer>
+ <nav><a href={shelfUrl()}>返回书架</a><a href="#/read/12">原书对读</a>{!isOffline()&&<a href="./offline.html" download="编码-交互课程.html">离线版</a>}<a href={project} target="_blank" rel="noreferrer"><Github size={16}/>项目源码</a></nav></footer>
 }
